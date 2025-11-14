@@ -1,0 +1,265 @@
+using System;
+
+namespace EncapsulationPractice
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            Console.WriteLine("=== Задание 1: Car ===");
+            Car car = new Car("BMW", 150);
+            car.Drive();
+            
+            car.Speed = 400; // Некорректная скорость
+            car.Drive();
+            
+            car.Speed = -50; // Некорректная скорость
+            car.Drive();
+
+            Console.WriteLine("\n=== Задание 2: Phone ===");
+            Phone phone = new Phone("Samsung", 80);
+            phone.Use();
+            phone.Use();
+            phone.Use();
+            
+            phone.BatteryLevel = 150; // Некорректный заряд
+
+            Console.WriteLine("\n=== Задание 3: Book ===");
+            Book book1 = new Book("Война и мир");
+            book1.Pages = 1200;
+            book1.Info();
+            
+            Book book2 = new Book("Краткая история");
+            book2.Title = ""; // Некорректное название
+            book2.Info();
+
+            Console.WriteLine("\n=== Задание 4: Player ===");
+            Player player = new Player("Alex", 5, 100);
+            Console.WriteLine($"Игрок: {player.Name}, уровень: {player.Level}, здоровье: {player.Health}, жив: {(player.IsAlive ? "да" : "нет")}");
+            
+            player.TakeDamage(30);
+            Console.WriteLine($"Игрок: {player.Name}, уровень: {player.Level}, здоровье: {player.Health}, жив: {(player.IsAlive ? "да" : "нет")}");
+            
+            player.TakeDamage(70);
+            Console.WriteLine($"Игрок: {player.Name}, уровень: {player.Level}, здоровье: {player.Health}, жив: {(player.IsAlive ? "да" : "нет")}");
+            
+            player.Level = 0; // Некорректный уровень
+
+            Console.WriteLine("\n=== Задание 5: Product ===");
+            Product product = new Product(1000, 20);
+            product.Name = "Ноутбук";
+            product.Show();
+            
+            product.Discount = 10;
+            product.Show();
+            
+            product.Price = -100; // Некорректная цена
+
+            Console.ReadLine();
+        }
+    }
+
+    // Задание 1: Класс Car
+    public class Car
+    {
+        private int _speed;
+        
+        public string Model { get; set; } = "Unknown";
+        
+        public int Speed
+        {
+            get => _speed;
+            set
+            {
+                if (value < 0 || value > 300)
+                {
+                    Console.WriteLine("Скорость не может превышать 300!");
+                    return;
+                }
+                _speed = value;
+            }
+        }
+        
+        public Car(string model, int speed)
+        {
+            Model = model;
+            Speed = speed;
+        }
+        
+        public void Drive()
+        {
+            Console.WriteLine($"{Model} едет со скоростью {Speed} км/ч.");
+        }
+    }
+
+    // Задание 2: Класс Phone
+    public class Phone
+    {
+        private int _battery;
+        
+        public string Brand { get; init; }
+        
+        public int BatteryLevel
+        {
+            get => _battery;
+            set
+            {
+                if (value < 0 || value > 100)
+                {
+                    Console.WriteLine("Заряд не может превышать 100!");
+                    return;
+                }
+                _battery = value;
+            }
+        }
+        
+        public Phone(string brand, int batteryLevel)
+        {
+            Brand = brand;
+            BatteryLevel = batteryLevel;
+        }
+        
+        public void Use()
+        {
+            BatteryLevel -= 10;
+            if (BatteryLevel < 0) BatteryLevel = 0;
+            Console.WriteLine($"{Brand}: заряд {BatteryLevel}%.");
+        }
+    }
+
+    // Задание 3: Класс Book
+    public class Book
+    {
+        private string _title;
+        
+        public string Title
+        {
+            get => _title;
+            set
+            {
+                if (string.IsNullOrWhiteSpace(value))
+                {
+                    Console.WriteLine("Название не может быть пустым!");
+                    return;
+                    }
+                _title = value;
+            }
+        }
+        
+        public int Pages { get; set; } = 1;
+        
+        public bool IsLong => Pages > 300;
+        
+        public Book(string title)
+        {
+            Title = title;
+        }
+        
+        public void Info()
+        {
+            Console.WriteLine($"Книга: {Title}, страниц: {Pages}, длинная: {(IsLong ? "да" : "нет")}");
+        }
+    }
+
+    // Задание 4: Класс Player
+    public class Player
+    {
+        private int _level;
+        private int _health;
+        
+        public string Name { get; init; }
+        
+        public int Level
+        {
+            get => _level;
+            set
+            {
+                if (value < 1 || value > 100)
+                {
+                    Console.WriteLine("Уровень должен быть от 1 до 100!");
+                    return;
+                }
+                _level = value;
+            }
+        }
+        
+        public int Health
+        {
+            get => _health;
+            set
+            {
+                if (value < 0 || value > 100)
+                {
+                    Console.WriteLine("Здоровье должно быть от 0 до 100!");
+                    return;
+                }
+                _health = value;
+            }
+        }
+        
+        public bool IsAlive => Health > 0;
+        
+        public Player(string name, int level, int health)
+        {
+            Name = name;
+            Level = level;
+            Health = health;
+        }
+        
+        public void TakeDamage(int damage)
+        {
+            Health -= damage;
+            if (Health < 0) Health = 0;
+        }
+    }
+
+    // Задание 5: Класс Product
+    public class Product
+    {
+        private double _price;
+        private double _discount;
+        
+        public string Name { get; set; } = "Без названия";
+        
+        public double Price
+        {
+            get => _price;
+            set
+            {
+                if (value < 0)
+                {
+                    Console.WriteLine("Цена не может быть отрицательной!");
+                    return;
+                }
+                _price = value;
+            }
+        }
+        
+        public double Discount
+        {
+            get => _discount;
+            set
+            {
+                if (value < 0 || value > 100)
+                {
+                    Console.WriteLine("Скидка должна быть от 0 до 100%!");
+                    return;
+                }
+                _discount = value;
+            }
+        }
+        
+        public double FinalPrice => Price * (1 - Discount / 100);
+        
+        public Product(double price, double discount)
+        {
+            Price = price;
+            Discount = discount;
+        }
+        
+        public void Show()
+        {
+            Console.WriteLine($"{Name}: {FinalPrice:F0} (скидка {Discount}%)");
+        }
+    }
+}
